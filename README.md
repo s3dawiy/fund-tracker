@@ -1,54 +1,32 @@
-# نظام تتبع التبرعات (Fund Tracker)
+# Fund Tracker — TypeScript Financial Collection & XLSX Reporting Dashboard
 
-نظام حديث واحترافي لتتبع حملات التبرع، مبني باستخدام React + Vite.
+![React](https://img.shields.io/badge/React_19-TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite_8-Framer_Motion-646CFF?style=for-the-badge&logo=vite&logoColor=white)
+![SheetJS](https://img.shields.io/badge/SheetJS-XLSX_Export-10B981?style=for-the-badge)
 
-## المميزات
+> Client-side charitable fund collection, reconciliation, and spreadsheet reporting dashboard engineered in strict TypeScript and React 19 with deterministic `.xlsx` exports.
 
-- **تصميم عصري**: واجهة مستخدم (UI) احترافية مع دعم الوضع الليلي وتأثيرات زجاجية (Glassmorphism).
-- **إدارة كاملة**: لوحة تحكم محمية لإضافة وحذف التبرعات.
-- **إحصائيات حية**: عرض المبلغ المجمع والمتبقي وشريط تقدم متحرك.
-- **تصدير البيانات**: إمكانية تحميل تقرير كامل بصيغة Excel.
-- **بدون خادم**: يخزن البيانات محلياً في المتصفح (localStorage) لسهولة التشغيل.
+## Architecture
 
-## هيكل المشروع
-
-```
-src/
-├── components/         # المكونات الأساسية (Progress, Charts, Lists)
-├── pages/             # الصفحات (العامة، لوحة التحكم)
-├── utils/             # دوال مساعدة (التخزين، تنسيق العملة)
-├── index.css          # التنسيقات العامة والمتغيرات
-├── App.tsx            # إعداد التوجيه (Routing)
-└── main.tsx           # نقطة البداية
+```mermaid
+flowchart LR
+  UI["React 19 + TypeScript UI<br/>Validated Entry Forms & Filters"] --> STATE["Typed Ledger State<br/>Real-Time Totals & Reconciliation"]
+  STATE --> XLSX["SheetJS (.xlsx) Exporter<br/>Deterministic Financial Reports"]
 ```
 
-## التشغيل
+## Key Features
 
-1. **تثبيت الحزم**:
-   ```bash
-   npm install
-   ```
+- Strict TypeScript models preventing currency/entry reconciliation errors.
+- Interactive filtering, live balance calculations, and toast feedback (`react-hot-toast`).
+- One-click Excel (`.xlsx`) financial sheet export via SheetJS (`xlsx`).
 
-2. **تشغيل نسخة التطوير**:
-   ```bash
-   npm run dev
-   ```
+## Run Locally
 
-3. **بناء النسخة النهائية**:
-   ```bash
-   npm run build
-   ```
+```bash
+npm install
+npm run dev
+npm run build
+```
 
-## لوحة التحكم
-
-- الرابط: `/admin`
-- كلمة المرور الافتراضية: `admin` (يمكن تغييرها في `src/pages/AdminPage.tsx`)
-
-## التقنيات المستخدمة
-
-- React + Vite
-- Framer Motion (Animations)
-- React Router (Navigation)
-- XLSX (Excel Export)
-- React Hot Toast (Notifications)
-- Lucide React (Icons)
+---
+**Author:** [Ziad Sadawy](https://s3dawy.vercel.app) · [LinkedIn](https://linkedin.com/in/s3dawy)
